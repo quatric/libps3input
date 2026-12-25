@@ -54,6 +54,10 @@ while (running) {
 INPUT_Shutdown();
 ```
 
+Pen tablets (USB HID ones and the PS3's uDraw GameTablet) are in `include/input_tablet.h`, with pressure and the
+eraser: `TB_Init()`, then `TB_Pop()` for every report since the last frame. Their decoding is tested on the computer;
+no tablet has been tried on a console yet. A program that uses them also links `-lusb`.
+
 Link with `-linput-ps3 -lio -lsysmodule -lsysutil -lrt -llv2 -lm`. `include/input_ps3.h` describes every call.
 
 ## License

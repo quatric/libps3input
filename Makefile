@@ -23,13 +23,13 @@ $(LIB): $(OBJS)
 	@rm -f $@
 	$(AR) rcs $@ $^
 
-build/%.o: source/%.c source/libinput_internal.h include/input_ps3.h Makefile
+build/%.o: source/%.c $(wildcard source/*.h include/*.h) Makefile
 	@mkdir -p build
 	$(CC) $(CFLAGS) -c $< -o $@
 
 install: $(LIB)
 	@mkdir -p $(PS3DEV)/portlibs/ppu/include $(PS3DEV)/portlibs/ppu/lib
-	cp include/input_ps3.h $(PS3DEV)/portlibs/ppu/include/
+	cp include/*.h $(PS3DEV)/portlibs/ppu/include/
 	cp $(LIB) $(PS3DEV)/portlibs/ppu/lib/
 
 padtest: $(LIB)
@@ -38,7 +38,10 @@ padtest: $(LIB)
 test:
 	@mkdir -p build
 	$(CC_HOST) -std=gnu11 -Wall -Wextra -Iinclude tests/decode_test.c source/libinput_decode.c -lm -o build/decode_test
+	$(CC_HOST) -std=gnu11 -Wall -Wextra -Iinclude tests/tablet_test.c source/libinput_tablet_decode.c \
+		source/libinput_hidparse.c -lm -o build/tablet_test
 	./build/decode_test
+	./build/tablet_test
 
 clean:
 	rm -rf build lib
