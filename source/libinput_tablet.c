@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <sys/mutex.h>
+#include <ppu-asm.h>
 #include <sysmodule/sysmodule.h>
 #include <usb/usb.h>
 
@@ -241,7 +242,21 @@ static s32 detach(s32 dev)
     return 0;
 }
 
-static usbLddOps ops = {"gm_tablet", probe, attach, detach};
+/* The driver's table as the system's library reads it, with 32-bit pointers. PSL1GHT's usbRegisterLdd() makes that copy on
+ * its stack, but the library may look at the table again while the driver is registered: this one stays. */
+static u32 ops[4] __attribute__((aligned(16)));
+s32 usbRegisterLddEx(void *);
+s32 usbUnregisterLddEx(void *);
+s32 usbRegisterExtraLddEx(void *, u16 vendor_id, u16 product_id);
+s32 usbUnregisterExtraLddEx(void *);
+
+static void fill_ops(void)
+{
+    ops[0] = (u32)__get_addr32("ps3_tablet");
+    ops[1] = (u32)__get_opd32(probe);
+    ops[2] = (u32)__get_opd32(attach);
+    ops[3] = (u32)__get_opd32(detach);
+}
 
 int32_t TB_Init(void)
 {
@@ -263,8 +278,9 @@ int32_t TB_Init(void)
     if (r == 0 && !T.ctl) r = usbAllocateMemory((void **)&T.ctl, RDESC_MAX);
     if (r == 0 && !T.in) r = usbAllocateMemory((void **)&T.in, INTR_MAX);
     /* the system's controller driver has the uDraw otherwise: a driver for its own IDs goes before that */
-    if (r == 0) usbRegisterExtraLdd(&ops, UDRAW_VID, UDRAW_PID);
-    if (r == 0) r = usbRegisterLdd(&ops);
+    fill_ops();
+    if (r == 0) usbRegisterExtraLddEx(ops, UDRAW_VID, UDRAW_PID);
+    if (r == 0) r = usbRegisterLddEx(ops);
     if (r != 0) TB_Shutdown();
     return r;
 }
@@ -274,8 +290,8 @@ void TB_Shutdown(void)
     if (!T.on) return;
     T.on = false;
     if (T.lib) {
-        usbUnregisterExtraLdd(&ops);
-        usbUnregisterLdd(&ops);
+        usbUnregisterExtraLddEx(ops);
+        usbUnregisterLddEx(ops);
         T.dev = -1;
         if (T.ctl) usbFreeMemory(T.ctl);
         if (T.in) usbFreeMemory(T.in);
