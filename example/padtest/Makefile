@@ -1,5 +1,5 @@
 # make: padtest.self, after the library itself
-PSL1GHT ?= $(PS3DEV)
+export PSL1GHT ?= $(PS3DEV)
 PREFIX  := $(PS3DEV)/ppu/bin/powerpc64-ps3-elf-
 LIBS    := -linput-ps3 -lio -lsysmodule -lsysutil -lrt -llv2 -lm
 

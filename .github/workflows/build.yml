@@ -1,0 +1,59 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # a fixed nightly of github.com/ps3dev/ps3dev: change both lines together
+  PS3DEV_TAG: nightly-2026-12-18
+  PS3DEV_SHA256: 3bba4b949e1c01f6bda368faab309045af54799ee971e955f81dc5d0a3faa929
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Test
+        run: make test
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install the PS3 toolchain
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors -o "$RUNNER_TEMP/ps3dev.tar.gz" \
+            "https://github.com/ps3dev/ps3dev/releases/download/$PS3DEV_TAG/ps3dev-linux-X64.tar.gz"
+          echo "$PS3DEV_SHA256  $RUNNER_TEMP/ps3dev.tar.gz" | sha256sum -c
+          tar xzf "$RUNNER_TEMP/ps3dev.tar.gz" -C "$RUNNER_TEMP"
+          rm "$RUNNER_TEMP/ps3dev.tar.gz"
+          echo "PS3DEV=$RUNNER_TEMP/ps3dev" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: make -j"$(nproc)"
+
+      - name: Build the pad test
+        run: make padtest
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: libps3input
+          path: |
+            lib/libinput-ps3.a
+            include/*.h
+            LICENSE
+          if-no-files-found: error
