@@ -1,9 +1,9 @@
 #ifndef INPUT_TABLET_H
 #define INPUT_TABLET_H
 
-/* Pen tablets on the PS3's USB ports, with the calls of libwiiinput's input_tablet.h: USB HID pen tablets (Wacom, Huion,
- * XP-Pen, Gaomon and others that describe their pen) and the THQ uDraw GameTablet for the PS3. Link with -lusb too.
- * The USB driver only runs between TB_Init() and TB_Shutdown(). */
+/* Pen tablets on the PS3's USB ports, with the calls of libwiiinput's input_tablet.h: USB HID pen tablets (Wacom,
+ * Huion, XP-Pen, Gaomon and others that describe their pen) and the THQ uDraw GameTablet for the PS3. Link with -lusb
+ * too. The USB driver only runs between TB_Init() and TB_Shutdown(). */
 
 #include <stdbool.h>
 #include <stdint.h>

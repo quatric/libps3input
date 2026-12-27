@@ -17,11 +17,11 @@ int main(void)
     input_device d;
     memset(&d, 0, sizeof(d));
 
-    c[2] = 0x18;                        /* START, UP */
-    c[3] = 0x41;                        /* CROSS, L2 */
-    c[4] = 255, c[5] = 0;               /* right stick: right, up */
-    c[6] = 128, c[7] = 128;             /* left: centred */
-    c[18] = 51;                         /* L2's pressure */
+    c[2] = 0x18;            /* START, UP */
+    c[3] = 0x41;            /* CROSS, L2 */
+    c[4] = 255, c[5] = 0;   /* right stick: right, up */
+    c[6] = 128, c[7] = 128; /* left: centred */
+    c[18] = 51;             /* L2's pressure */
     c[20] = 512, c[21] = 512 - 113, c[22] = 512, c[23] = 512;
     inpw_decode_pad(c, 24, true, true, &d);
     CHECK(d.raw == (PS3_BUTTON_START | PS3_BUTTON_UP | PS3_BUTTON_CROSS | PS3_BUTTON_L2));

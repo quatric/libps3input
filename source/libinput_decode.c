@@ -165,8 +165,7 @@ void inpw_keyboard_packet(const uint16_t *codes, int count, uint8_t mods)
             int next = (q_head + 1) % QUEUE_LEN;
             if (next != q_tail) {
                 uint8_t m = mods_of(now);
-                queue[q_head] =
-                    (input_key_event){(uint8_t)k, inpw_key_char((uint8_t)k, m & INPUT_MOD_SHIFT, caps), m};
+                queue[q_head] = (input_key_event){(uint8_t)k, inpw_key_char((uint8_t)k, m & INPUT_MOD_SHIFT, caps), m};
                 q_head = next;
             }
         }

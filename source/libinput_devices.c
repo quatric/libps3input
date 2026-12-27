@@ -6,10 +6,10 @@
 #include <sysutil/sysutil.h>
 #include "libinput_internal.h"
 
-#define PADS       7
-#define KEYBOARDS  2
-#define MICE       2
-#define TYPE_BD    4 /* ioPadGetDataExtra: a BD remote */
+#define PADS      7
+#define KEYBOARDS 2
+#define MICE      2
+#define TYPE_BD   4 /* ioPadGetDataExtra: a BD remote */
 
 static bool pads_on, kb_on, mouse_on;
 static struct {

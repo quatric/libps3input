@@ -9,15 +9,15 @@
 
 #include "libinput_tablet.h"
 
-#define RDESC_MAX 1024
-#define INTR_MAX  64
-#define QUEUE     128 /* a power of two */
+#define RDESC_MAX       1024
+#define INTR_MAX        64
+#define QUEUE           128 /* a power of two */
 
-#define HID_SET_REPORT   0x09
-#define REPORT_FEATURE   0x03
-#define DESC_HID_REPORT  0x22
-#define TO_HOST_IFACE    0x81
-#define CLASS_OUT_IFACE  0x21
+#define HID_SET_REPORT  0x09
+#define REPORT_FEATURE  0x03
+#define DESC_HID_REPORT 0x22
+#define TO_HOST_IFACE   0x81
+#define CLASS_OUT_IFACE 0x21
 
 static struct {
     bool on, module, lib;
@@ -242,8 +242,8 @@ static s32 detach(s32 dev)
     return 0;
 }
 
-/* The driver's table as the system's library reads it, with 32-bit pointers. PSL1GHT's usbRegisterLdd() makes that copy on
- * its stack, but the library may look at the table again while the driver is registered: this one stays. */
+/* The driver's table as the system's library reads it, with 32-bit pointers. PSL1GHT's usbRegisterLdd() makes that copy
+ * on its stack, but the library may look at the table again while the driver is registered: this one stays. */
 static u32 ops[4] __attribute__((aligned(16)));
 s32 usbRegisterLddEx(void *);
 s32 usbUnregisterLddEx(void *);

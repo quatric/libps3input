@@ -340,4 +340,3 @@ bool hidp_find_pen(const hidp_desc *d, hidp_pen *pen)
     }
     return true;
 }
-

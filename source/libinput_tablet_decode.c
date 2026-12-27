@@ -10,7 +10,7 @@ bool inpw_udraw_report(const uint8_t *r, uint32_t len, tb_sample *s)
     if (len != UDRAW_REPORT) return false;
     memset(s, 0, sizeof(*s));
     s->pad = (uint16_t)((r[0] & 0x0F) | (r[1] & 0x13) << 4); /* square, cross, circle, triangle; select, start, PS */
-    if (r[11] == 0x00) return true; /* nothing touches it: no position either */
+    if (r[11] == 0x00) return true;                          /* nothing touches it: no position either */
     if (r[11] == 0x40) {
         int level = r[13] - UDRAW_PRESS_MIN;
         s->raw_pressure = level > 0 ? (uint32_t)level : 0;
@@ -62,7 +62,8 @@ bool inpw_pen_report(const hidp_desc *d, const hidp_pen *pen, const uint8_t *r, 
         s->raw_pressure = 0;
         return true;
     }
-    if (pen->tip ? get(pen->tip, data, n) || get(pen->eraser, data, n) : s->raw_pressure > 0) s->buttons |= TB_BUTTON_TIP;
+    if (pen->tip ? get(pen->tip, data, n) || get(pen->eraser, data, n) : s->raw_pressure > 0)
+        s->buttons |= TB_BUTTON_TIP;
     if (get(pen->barrel, data, n)) s->buttons |= TB_BUTTON_BARREL;
     if (get(pen->barrel2, data, n)) s->buttons |= TB_BUTTON_BARREL2;
     return true;

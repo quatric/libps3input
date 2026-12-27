@@ -24,8 +24,8 @@ extern "C" {
 #define WPAD_BUTTON_MINUS 0x1000u /* L1, L2, SELECT */
 #define WPAD_BUTTON_HOME  0x8000u /* START: the PS button belongs to the system */
 #endif
-#define INPUT_BUTTON_Z (1u << 28) /* L3 */
-#define INPUT_BUTTON_C (1u << 29) /* R3 */
+#define INPUT_BUTTON_Z      (1u << 28) /* L3 */
+#define INPUT_BUTTON_C      (1u << 29) /* R3 */
 
 /* The controller's own buttons (input_device.raw) */
 #define PS3_BUTTON_SELECT   0x0001u
@@ -45,12 +45,12 @@ extern "C" {
 #define PS3_BUTTON_CROSS    0x4000u
 #define PS3_BUTTON_SQUARE   0x8000u
 
-#define INPUT_MOUSE_LEFT   (1 << 0)
-#define INPUT_MOUSE_RIGHT  (1 << 1)
-#define INPUT_MOUSE_MIDDLE (1 << 2)
+#define INPUT_MOUSE_LEFT    (1 << 0)
+#define INPUT_MOUSE_RIGHT   (1 << 1)
+#define INPUT_MOUSE_MIDDLE  (1 << 2)
 
-#define INPUT_STICK_LEFT  0
-#define INPUT_STICK_RIGHT 1
+#define INPUT_STICK_LEFT    0
+#define INPUT_STICK_RIGHT   1
 
 typedef enum { INPUT_LED_NUM = 0, INPUT_LED_CAPS, INPUT_LED_SCROLL } input_led;
 

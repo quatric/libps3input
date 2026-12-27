@@ -4,7 +4,7 @@
 
 #define MOVE_THRESHOLD 3 /* pixels; ignores jitter */
 
-static uint32_t modes = INPUT_CURSOR_MOUSE ;
+static uint32_t modes = INPUT_CURSOR_MOUSE;
 static bool active, moved, mouse_active;
 static int cur_x = 640, cur_y = 360;
 static int last_x = -1000, last_y = -1000;
